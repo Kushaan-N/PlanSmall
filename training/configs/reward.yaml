@@ -1,0 +1,6 @@
+# GRPO reward (CLAUDE.md section 4):
+#   r = success - extra_action_coef * max(0, extra_actions) - illegal_coef * illegal - unparseable_coef * unparseable
+success_coef: 1.0
+extra_action_coef: 0.05
+illegal_coef: 0.5
+unparseable_coef: 1.0
