@@ -1,0 +1,133 @@
+{
+  "meta": {
+    "model": "Qwen/Qwen3-4B-Instruct-2507",
+    "adapter": "/ckpts/sft/checkpoint-70",
+    "backend": "vllm",
+    "set": "test",
+    "n_scenes": 200,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "seed_offset": null,
+    "difficulties": [
+      "medium"
+    ],
+    "n_per_difficulty": 200,
+    "temperature": 0.7,
+    "top_p": 0.95,
+    "max_new_tokens": 512,
+    "git_commit": null,
+    "wall_time_s": 184.2,
+    "python": "3.12.3"
+  },
+  "metrics": {
+    "medium": {
+      "success_rate": {
+        "mean": 0.8033333333333333,
+        "std": 0.005773502691896262,
+        "per_seed": [
+          0.8,
+          0.81,
+          0.8
+        ]
+      },
+      "illegal_rate": {
+        "mean": 0.16333333333333333,
+        "std": 0.005773502691896263,
+        "per_seed": [
+          0.16,
+          0.16,
+          0.17
+        ]
+      },
+      "efficiency_ratio": {
+        "mean": 1.0628120713305897,
+        "std": 0.009439890339143792,
+        "per_seed": [
+          1.0563541666666665,
+          1.0584362139917696,
+          1.0736458333333334
+        ]
+      },
+      "tokens_per_plan": {
+        "mean": 62.66833333333333,
+        "std": 0.3394603560555071,
+        "per_seed": [
+          62.605,
+          62.365,
+          63.035
+        ]
+      },
+      "parse_rate": {
+        "mean": 1.0,
+        "std": 0.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "n_scenes_per_seed": 200,
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    "all": {
+      "success_rate": {
+        "mean": 0.8033333333333333,
+        "std": 0.005773502691896262,
+        "per_seed": [
+          0.8,
+          0.81,
+          0.8
+        ]
+      },
+      "illegal_rate": {
+        "mean": 0.16333333333333333,
+        "std": 0.005773502691896263,
+        "per_seed": [
+          0.16,
+          0.16,
+          0.17
+        ]
+      },
+      "efficiency_ratio": {
+        "mean": 1.0628120713305897,
+        "std": 0.009439890339143792,
+        "per_seed": [
+          1.0563541666666665,
+          1.0584362139917696,
+          1.0736458333333334
+        ]
+      },
+      "tokens_per_plan": {
+        "mean": 62.66833333333333,
+        "std": 0.3394603560555071,
+        "per_seed": [
+          62.605,
+          62.365,
+          63.035
+        ]
+      },
+      "parse_rate": {
+        "mean": 1.0,
+        "std": 0.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "n_scenes_per_seed": 200,
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    }
+  }
+}
