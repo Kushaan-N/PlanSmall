@@ -1,0 +1,107 @@
+{
+  "meta": {
+    "model": "Qwen/Qwen3-4B-Instruct-2507",
+    "adapter": "/ckpts/sft_smoke/checkpoint-50",
+    "backend": "vllm",
+    "set": "test",
+    "n_scenes": 20,
+    "seeds": [
+      0
+    ],
+    "seed_offset": null,
+    "difficulties": [
+      "medium"
+    ],
+    "n_per_difficulty": 20,
+    "temperature": 0.7,
+    "top_p": 0.95,
+    "max_new_tokens": 512,
+    "git_commit": null,
+    "wall_time_s": 178.4,
+    "python": "3.12.3"
+  },
+  "metrics": {
+    "medium": {
+      "success_rate": {
+        "mean": 0.45,
+        "std": 0.0,
+        "per_seed": [
+          0.45
+        ]
+      },
+      "illegal_rate": {
+        "mean": 0.4,
+        "std": 0.0,
+        "per_seed": [
+          0.4
+        ]
+      },
+      "efficiency_ratio": {
+        "mean": 1.0222222222222221,
+        "std": 0.0,
+        "per_seed": [
+          1.0222222222222221
+        ]
+      },
+      "tokens_per_plan": {
+        "mean": 59.05,
+        "std": 0.0,
+        "per_seed": [
+          59.05
+        ]
+      },
+      "parse_rate": {
+        "mean": 0.95,
+        "std": 0.0,
+        "per_seed": [
+          0.95
+        ]
+      },
+      "n_scenes_per_seed": 20,
+      "seeds": [
+        0
+      ]
+    },
+    "all": {
+      "success_rate": {
+        "mean": 0.45,
+        "std": 0.0,
+        "per_seed": [
+          0.45
+        ]
+      },
+      "illegal_rate": {
+        "mean": 0.4,
+        "std": 0.0,
+        "per_seed": [
+          0.4
+        ]
+      },
+      "efficiency_ratio": {
+        "mean": 1.0222222222222221,
+        "std": 0.0,
+        "per_seed": [
+          1.0222222222222221
+        ]
+      },
+      "tokens_per_plan": {
+        "mean": 59.05,
+        "std": 0.0,
+        "per_seed": [
+          59.05
+        ]
+      },
+      "parse_rate": {
+        "mean": 0.95,
+        "std": 0.0,
+        "per_seed": [
+          0.95
+        ]
+      },
+      "n_scenes_per_seed": 20,
+      "seeds": [
+        0
+      ]
+    }
+  }
+}
