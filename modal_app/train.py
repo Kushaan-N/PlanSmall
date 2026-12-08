@@ -39,6 +39,8 @@ def sft(config: str = "training/configs/sft.yaml"):
     threading.Thread(target=_periodic_commit, args=(stop,), daemon=True).start()
     try:
         _sh(shlex.join(["halo", "launch", "sft", resolved, *extra]))
+        _sh(shlex.join([sys.executable, "-m", "training.prepare_run", "--config", config, "--data-root", "/data",
+                        "--ckpt-root", "/ckpts", "--strip-prefix", "--finalize"]))
     finally:
         stop.set()
         ckpt_vol.commit()
