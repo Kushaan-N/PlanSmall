@@ -1,0 +1,228 @@
+{
+  "meta": {
+    "model": "Qwen/Qwen3-4B-Instruct-2507",
+    "adapter": null,
+    "backend": "vllm",
+    "set": "test",
+    "n_scenes": 20,
+    "seeds": [
+      0
+    ],
+    "seed_offset": null,
+    "difficulties": null,
+    "n_per_difficulty": 5,
+    "temperature": 0.7,
+    "top_p": 0.95,
+    "max_new_tokens": 512,
+    "git_commit": null,
+    "wall_time_s": 130.2,
+    "python": "3.12.3"
+  },
+  "metrics": {
+    "easy": {
+      "success_rate": {
+        "mean": 0.6,
+        "std": 0.0,
+        "per_seed": [
+          0.6
+        ]
+      },
+      "illegal_rate": {
+        "mean": 0.2,
+        "std": 0.0,
+        "per_seed": [
+          0.2
+        ]
+      },
+      "efficiency_ratio": {
+        "mean": 1.8333333333333333,
+        "std": 0.0,
+        "per_seed": [
+          1.8333333333333333
+        ]
+      },
+      "tokens_per_plan": {
+        "mean": 65.4,
+        "std": 0.0,
+        "per_seed": [
+          65.4
+        ]
+      },
+      "parse_rate": {
+        "mean": 1.0,
+        "std": 0.0,
+        "per_seed": [
+          1.0
+        ]
+      },
+      "n_scenes_per_seed": 5,
+      "seeds": [
+        0
+      ]
+    },
+    "medium": {
+      "success_rate": {
+        "mean": 0.4,
+        "std": 0.0,
+        "per_seed": [
+          0.4
+        ]
+      },
+      "illegal_rate": {
+        "mean": 0.4,
+        "std": 0.0,
+        "per_seed": [
+          0.4
+        ]
+      },
+      "efficiency_ratio": {
+        "mean": 1.45,
+        "std": 0.0,
+        "per_seed": [
+          1.45
+        ]
+      },
+      "tokens_per_plan": {
+        "mean": 103.2,
+        "std": 0.0,
+        "per_seed": [
+          103.2
+        ]
+      },
+      "parse_rate": {
+        "mean": 1.0,
+        "std": 0.0,
+        "per_seed": [
+          1.0
+        ]
+      },
+      "n_scenes_per_seed": 5,
+      "seeds": [
+        0
+      ]
+    },
+    "hard": {
+      "success_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "per_seed": [
+          0.0
+        ]
+      },
+      "illegal_rate": {
+        "mean": 1.0,
+        "std": 0.0,
+        "per_seed": [
+          1.0
+        ]
+      },
+      "efficiency_ratio": {
+        "mean": null,
+        "std": null,
+        "per_seed": [
+          null
+        ]
+      },
+      "tokens_per_plan": {
+        "mean": 192.6,
+        "std": 0.0,
+        "per_seed": [
+          192.6
+        ]
+      },
+      "parse_rate": {
+        "mean": 1.0,
+        "std": 0.0,
+        "per_seed": [
+          1.0
+        ]
+      },
+      "n_scenes_per_seed": 5,
+      "seeds": [
+        0
+      ]
+    },
+    "heldout": {
+      "success_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "per_seed": [
+          0.0
+        ]
+      },
+      "illegal_rate": {
+        "mean": 1.0,
+        "std": 0.0,
+        "per_seed": [
+          1.0
+        ]
+      },
+      "efficiency_ratio": {
+        "mean": null,
+        "std": null,
+        "per_seed": [
+          null
+        ]
+      },
+      "tokens_per_plan": {
+        "mean": 251.8,
+        "std": 0.0,
+        "per_seed": [
+          251.8
+        ]
+      },
+      "parse_rate": {
+        "mean": 1.0,
+        "std": 0.0,
+        "per_seed": [
+          1.0
+        ]
+      },
+      "n_scenes_per_seed": 5,
+      "seeds": [
+        0
+      ]
+    },
+    "all": {
+      "success_rate": {
+        "mean": 0.25,
+        "std": 0.0,
+        "per_seed": [
+          0.25
+        ]
+      },
+      "illegal_rate": {
+        "mean": 0.65,
+        "std": 0.0,
+        "per_seed": [
+          0.65
+        ]
+      },
+      "efficiency_ratio": {
+        "mean": 1.6800000000000002,
+        "std": 0.0,
+        "per_seed": [
+          1.6800000000000002
+        ]
+      },
+      "tokens_per_plan": {
+        "mean": 153.25,
+        "std": 0.0,
+        "per_seed": [
+          153.25
+        ]
+      },
+      "parse_rate": {
+        "mean": 1.0,
+        "std": 0.0,
+        "per_seed": [
+          1.0
+        ]
+      },
+      "n_scenes_per_seed": 20,
+      "seeds": [
+        0
+      ]
+    }
+  }
+}
