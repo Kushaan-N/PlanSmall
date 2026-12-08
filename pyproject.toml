@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "plansmall"
+version = "0.1.0"
+description = "Small-model tabletop robot task planner with a symbolic simulator as verifier"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "pyyaml",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+# Model inference for eval. vLLM is used if present (e.g. in the Halo image), else HF generate.
+eval = ["torch", "transformers", "peft", "accelerate"]
+
+[tool.setuptools.packages.find]
+include = ["tabletop_sim*", "plansmall*", "training*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
