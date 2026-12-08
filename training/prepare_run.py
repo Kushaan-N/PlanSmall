@@ -5,14 +5,16 @@ python -m training.prepare_run --config training/configs/sft.yaml [--data-root D
 
 `halo launch` runs from the Halo checkout, so relative `dataset` entries and `output_dir` are rewritten
 to absolute paths: datasets under --data-root (default: project root), output_dir under --ckpt-root.
-Writes <output_dir>/run_config.json (config, seed, git commit, Halo image, GPU) and prints
-`--resume_from_checkpoint=true` if a complete checkpoint already exists (the caller appends it).
+Writes <output_dir>.run_config.json (config, seed, git commit, Halo image, GPU) beside the output dir, since
+Halo refuses to start in a non-empty output_dir, and prints `--resume_from_checkpoint=true` if a complete
+checkpoint already exists (the caller appends it). After training, `--finalize` copies it into output_dir.
 """
 from __future__ import annotations
 
 import argparse
 import json
 import os
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -56,22 +58,29 @@ def main(argv=None):
     ap.add_argument("--ckpt-root", default=str(ROOT), help="base for a relative output_dir ('ckpts/' prefix kept)")
     ap.add_argument("--strip-prefix", action="store_true",
                     help="drop the leading 'data/' and 'ckpts/' (for volumes mounted at /data and /ckpts)")
-    ap.add_argument("--out-config", required=True)
+    ap.add_argument("--out-config", default=None)
+    ap.add_argument("--finalize", action="store_true", help="copy <output_dir>.run_config.json into output_dir")
     a = ap.parse_args(argv)
+    if not a.finalize and not a.out_config:
+        ap.error("--out-config is required")
 
     cfg = yaml.safe_load(open(a.config))
     ds = cfg["dataset"] if isinstance(cfg["dataset"], list) else [cfg["dataset"]]
     cfg["dataset"] = [_abs(d, Path(a.data_root), "data" if a.strip_prefix else None) for d in ds]
     out = Path(_abs(cfg["output_dir"], Path(a.ckpt_root), "ckpts" if a.strip_prefix else None))
     cfg["output_dir"] = str(out)
-    out.mkdir(parents=True, exist_ok=True)
+    side = out.parent / (out.name + ".run_config.json")
+    if a.finalize:
+        shutil.copy(side, out / "run_config.json")
+        return
+    out.parent.mkdir(parents=True, exist_ok=True)
     Path(a.out_config).parent.mkdir(parents=True, exist_ok=True)
     with open(a.out_config, "w") as f:
         yaml.safe_dump(cfg, f, sort_keys=False)
 
     run_cfg = {"config_file": a.config, "config": cfg, "seed": cfg.get("seed"), "git_commit": _git_commit(),
                "halo_image": os.environ.get("HALO_IMAGE_NAME"), "gpu": _gpu()}
-    with open(out / "run_config.json", "w") as f:
+    with open(side, "w") as f:
         json.dump(run_cfg, f, indent=2)
     if has_complete_checkpoint(out):
         print("--resume_from_checkpoint=true")
